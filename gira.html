@@ -27,6 +27,8 @@ a.btn{display:inline-block;margin:8px;padding:14px 22px;border-radius:999px;back
 <div id="after" hidden>
 <p><strong>Ganhou? Preencha o formulário para reclamar o prémio.</strong> Email + código do prémio. Tick de promoções é opcional — só se quiser.<br><span class="sub">Want offers by email? Optional.</span></p>
 <a class="btn" id="emailbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSeINxp9zl4gLPLXcm6BZi0Qvmb-XaF3JMPep1-K0hvXLPb6OQ/viewform" target="_blank" rel="noopener">✉️ Reclamar prémio / Claim prize</a>
+<p><strong>Reserva direta:</strong> akamisushi.pt ou WhatsApp 920 309 613 — escreva o código vencedor na reserva.<br><span class="sub">Direct booking: website or WhatsApp, write your winning code.</span></p>
+<a class="btn" id="wabtn" href="https://wa.me/351920309613" target="_blank" rel="noopener">💬 WhatsApp reserva</a>
 <p>Gostou? A avaliação é opcional — o prémio já é seu.<br><span class="sub">Enjoyed it? Reviewing is optional — your prize is already yours.</span></p>
 <a class="btn" href="https://g.page/r/CVFf4fyNTdpbEBM/review" target="_blank" rel="noopener">⭐ Google</a>
 <a class="btn" href="https://www.instagram.com/akamisushilisboa/" target="_blank" rel="noopener">📸 Instagram</a>
@@ -36,7 +38,7 @@ a.btn{display:inline-block;margin:8px;padding:14px 22px;border-radius:999px;back
 const prizes=[{n:'🎉 50% direto próxima visita / 50% direct next visit',p:.75},{n:'🍡 Mochi grátis / Free mochi',p:.10},{n:'☕ Café grátis / Free coffee',p:.10},{n:'🍀 Boa sorte para a próxima! / Best luck next time!',p:.05}];
 const today=new Date().toISOString().slice(0,10), key='akami-gira-'+today;
 const btn=document.getElementById('spin'), res=document.getElementById('result');
-function show(r){res.innerHTML=r.n+(r.n.includes('Boa sorte')?'':'<br><span class="code">'+r.c+'</span>');document.getElementById('after').hidden=false;btn.disabled=true;btn.textContent='Já girou hoje / Played today';}
+function show(r){res.innerHTML=r.n+(r.n.includes('Boa sorte')?'':'<br><span class="code">'+r.c+'</span>');document.getElementById('after').hidden=false;document.getElementById('wabtn').href='https://wa.me/351920309613?text='+encodeURIComponent('Olá Akami Sushi, quero reservar direto. Código: '+r.c);btn.disabled=true;btn.textContent='Já girou hoje / Played today';}
 const saved=localStorage.getItem(key); if(saved) show(JSON.parse(saved));
 btn.onclick=()=>{btn.disabled=true;let x=Math.random(),i=0;while(x>prizes[i].p){x-=prizes[i].p;i++}
 document.getElementById('wheel').style.transform='rotate('+(1440+Math.random()*360)+'deg)';
