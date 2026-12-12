@@ -162,7 +162,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
       <div class="chef-photos">
         <div class="photo-card"><img src="images/chef-pradip-magar-poke.jpg" alt="Chef Pradip Magar com poke bowls no Akami Sushi Lisboa" loading="lazy"></div>
         <div class="photo-card"><img src="images/chef-pradip-magar-salmon.jpg" alt="Chef Pradip Magar com um salmão fresco" loading="lazy"></div>
-        <div class="photo-card team"><img src="images/chef-pradip-prasanta-magar-team.jpg" alt="Chef Pradip Magar e a família no Akami Sushi Lisboa" loading="lazy"></div>
+        <div class="photo-card team"><img src="images/chef-pradip-family-team.jpg" alt="Chef Pradip Magar e a família no Akami Sushi Lisboa" loading="lazy"></div>
       </div>
       <div class="copy">
         <p class="eyebrow" style="color:var(--red)" data-pt="Conheça a nossa família" data-en="Meet our family">Conheça a nossa família</p>
@@ -306,6 +306,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
               <option value="Romântico / Romantic" data-pt="Romântico" data-en="Romantic">Romântico</option>
             </select>
           </label>
+          <label><span data-pt="Código promocional (opcional)" data-en="Promotion code (optional)">Código promocional (opcional)</span><input id="res-code" type="text" placeholder="Ex.: AKAMI50-..."></label>
           <label class="full"><span data-pt="Notas, alergias ou pedidos especiais" data-en="Notes, allergies or special requests">Notas, alergias ou pedidos especiais</span>
             <textarea id="res-notes" rows="3" placeholder="Ex.: sem glúten, cadeira de bebé, mesa tranquila..."></textarea>
           </label>
@@ -408,6 +409,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
     var guests=document.getElementById('res-guests').value;
     var occasion=document.getElementById('res-occasion').value;
     var notes=document.getElementById('res-notes').value.trim();
+    var code=document.getElementById('res-code').value.trim();
     var lines=lang==='en'?[
       'Hello Akami Sushi Lisboa! I would like to book a table.','',
       'Name: '+name,'Mobile/WhatsApp: '+phone,'Date: '+displayDate,'Time: '+time,'Guests: '+guests
@@ -415,7 +417,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
       'Olá Akami Sushi Lisboa! Gostaria de reservar uma mesa.','',
       'Nome: '+name,'Telemóvel/WhatsApp: '+phone,'Data: '+displayDate,'Hora: '+time,'Pessoas: '+guests
     ];
-    lines.push(lang==='en'?'Promotion: Website booking 30% off à la carte food (AKAMIWEB30)':'Promoção: Reserva pelo website com 30% de desconto na comida à la carte (AKAMIWEB30)');
+    if(code){lines.push((lang==='en'?'Promotion code: ':'Código promocional: ')+code);}else{lines.push(lang==='en'?'Promotion: Website booking 30% off à la carte food (AKAMIWEB30)':'Promoção: Reserva pelo website com 30% de desconto na comida à la carte (AKAMIWEB30)');}
     if(occasion)lines.push((lang==='en'?'Occasion: ':'Ocasião: ')+occasion);
     if(notes)lines.push((lang==='en'?'Notes/allergies: ':'Notas/alergias: ')+notes);
     lines.push('',lang==='en'?'Please confirm my booking. Thank you!':'Por favor confirmem a minha reserva. Obrigado!');
