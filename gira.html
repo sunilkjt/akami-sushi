@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akami Sushi — Gira e Ganha</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#fffaf2;color:#1a1a1a;text-align:center;margin:0;padding:24px}
+h1{color:#b91c1c;margin:8px 0} .sub{color:#555}
+#wheel{width:min(82vw,360px);height:min(82vw,360px);border-radius:50%;margin:24px auto;border:10px solid #b91c1c;position:relative;transition:transform 4s cubic-bezier(.12,.8,.08,1);
+background:conic-gradient(#fecaca 0 75%,#fde68a 75% 85%,#bbf7d0 85% 95%,#e5e7eb 95% 100%)}
+#wheel span{position:absolute;font-weight:700;font-size:20px;transform:translate(-50%,-50%)}
+button{background:#b91c1c;color:#fff;border:0;border-radius:999px;padding:16px 34px;font-size:20px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+#result{font-size:24px;font-weight:800;margin:20px 0;min-height:64px}
+.code{background:#fff;border:2px dashed #b91c1c;border-radius:14px;padding:12px;display:inline-block}
+a.btn{display:inline-block;margin:8px;padding:14px 22px;border-radius:999px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700}
+.small{color:#666;font-size:14px;max-width:480px;margin:18px auto}
+</style></head><body>
+<h1>🎡 Gira e Ganha!</h1>
+<p class="sub">Spin &amp; Win · Akami Sushi Telheiras</p>
+<div id="wheel">
+<span style="left:50%;top:28%">🎉 50% direto</span>
+<span style="left:30%;top:78%">🍡 Mochi</span>
+<span style="left:78%;top:72%">☕ Café</span>
+<span style="left:82%;top:22%">🍀</span>
+</div>
+<button id="spin">GIRAR / SPIN</button>
+<div id="result"></div>
+<div id="after" hidden>
+<p><strong>Ganhou? Preencha o formulário para reclamar o prémio.</strong> Email + código do prémio. Tick de promoções é opcional — só se quiser.<br><span class="sub">Want offers by email? Optional.</span></p>
+<a class="btn" id="emailbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSeINxp9zl4gLPLXcm6BZi0Qvmb-XaF3JMPep1-K0hvXLPb6OQ/viewform" target="_blank" rel="noopener">✉️ Reclamar prémio / Claim prize</a>
+<p>Gostou? A avaliação é opcional — o prémio já é seu.<br><span class="sub">Enjoyed it? Reviewing is optional — your prize is already yours.</span></p>
+<a class="btn" href="https://g.page/r/CVFf4fyNTdpbEBM/review" target="_blank" rel="noopener">⭐ Google</a>
+<a class="btn" href="https://www.instagram.com/akamisushilisboa/" target="_blank" rel="noopener">📸 Instagram</a>
+</div>
+<p class="small">Um giro por telemóvel por dia. Mostre o código à equipa hoje; 50% direto válido 30 dias, comida apenas, reserva website/WhatsApp, não acumulável.<br>One spin per phone per day. Show the code to staff today; 50% direct valid 30 days, food only, book website/WhatsApp, not combinable.</p>
+<script>
+const prizes=[{n:'🎉 50% direto próxima visita / 50% direct next visit',p:.75},{n:'🍡 Mochi grátis / Free mochi',p:.10},{n:'☕ Café grátis / Free coffee',p:.10},{n:'🍀 Boa sorte para a próxima! / Good luck next time!',p:.05}];
+const today=new Date().toISOString().slice(0,10), key='akami-gira-'+today;
+const btn=document.getElementById('spin'), res=document.getElementById('result');
+function show(r){res.innerHTML=r.n+(r.n.includes('Boa sorte')?'':'<br><span class="code">'+r.c+'</span>');document.getElementById('after').hidden=false;btn.disabled=true;btn.textContent='Já girou hoje / Played today';}
+const saved=localStorage.getItem(key); if(saved) show(JSON.parse(saved));
+btn.onclick=()=>{btn.disabled=true;let x=Math.random(),i=0;while(x>prizes[i].p){x-=prizes[i].p;i++}
+document.getElementById('wheel').style.transform='rotate('+(1440+Math.random()*360)+'deg)';
+const code='AKAMI-'+today.replaceAll('-','')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+setTimeout(()=>{const r={n:prizes[i].n,c:code};localStorage.setItem(key,JSON.stringify(r));show(r);},4100);};
+</script></body></html>
