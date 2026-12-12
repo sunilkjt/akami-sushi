@@ -33,7 +33,7 @@ a.btn{display:inline-block;margin:8px;padding:14px 22px;border-radius:999px;back
 </div>
 <p class="small">Um giro por telemóvel por dia. Mostre o código à equipa hoje; 50% direto válido 30 dias, comida apenas, reserva website/WhatsApp, não acumulável.<br>One spin per phone per day. Show the code to staff today; 50% direct valid 30 days, food only, book website/WhatsApp, not combinable.</p>
 <script>
-const prizes=[{n:'🎉 50% direto próxima visita / 50% direct next visit',p:.75},{n:'🍡 Mochi grátis / Free mochi',p:.10},{n:'☕ Café grátis / Free coffee',p:.10},{n:'🍀 Boa sorte para a próxima! / Good luck next time!',p:.05}];
+const prizes=[{n:'🎉 50% direto próxima visita / 50% direct next visit',p:.75},{n:'🍡 Mochi grátis / Free mochi',p:.10},{n:'☕ Café grátis / Free coffee',p:.10},{n:'🍀 Boa sorte para a próxima! / Best luck next time!',p:.05}];
 const today=new Date().toISOString().slice(0,10), key='akami-gira-'+today;
 const btn=document.getElementById('spin'), res=document.getElementById('result');
 function show(r){res.innerHTML=r.n+(r.n.includes('Boa sorte')?'':'<br><span class="code">'+r.c+'</span>');document.getElementById('after').hidden=false;btn.disabled=true;btn.textContent='Já girou hoje / Played today';}
