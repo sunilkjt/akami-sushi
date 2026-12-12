@@ -40,6 +40,6 @@ function show(r){res.innerHTML=r.n+(r.n.includes('Boa sorte')?'':'<br><span clas
 const saved=localStorage.getItem(key); if(saved) show(JSON.parse(saved));
 btn.onclick=()=>{btn.disabled=true;let x=Math.random(),i=0;while(x>prizes[i].p){x-=prizes[i].p;i++}
 document.getElementById('wheel').style.transform='rotate('+(1440+Math.random()*360)+'deg)';
-const code='AKAMI-'+today.replaceAll('-','')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+const tag=prizes[i].n.includes('50%')?'AKAMI50':prizes[i].n.includes('Mochi')?'AKAMIMOCHI':'AKAMICAFE';const code=tag+'-'+today.replaceAll('-','')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
 setTimeout(()=>{const r={n:prizes[i].n,c:code};localStorage.setItem(key,JSON.stringify(r));show(r);},4100);};
 </script></body></html>
