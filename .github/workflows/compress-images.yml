@@ -21,16 +21,15 @@ jobs:
           python - <<'PY'
           import os, re, glob
           from PIL import Image, ImageOps
-          # Audit finding: re-encoding these JPEGs at quality 82-85 made
-          # them larger, so they are already well compressed as JPEG.
-          # WebP at the same dimensions keeps visual quality (80 for
-          # photos, 82 for menu pages with text, 90 for the award PNG)
-          # at a smaller size. Originals stay in the repo; only page
-          # references move, and only if the WebP is 15%+ smaller.
-          # Targets are verified references in index.html / menu.html.
+          # Audit: JPEG re-encode at quality 82-85 was larger, so these
+          # are already well compressed as JPEG. WebP at the same
+          # dimensions keeps quality (80 photos, 82 menu text) smaller.
+          # Originals stay in the repo; references move only if the
+          # WebP is at least 15% smaller. Targets are verified
+          # references in index.html / menu.html.
           targets = {
               "images/hero1.jpg": 80,
-              "images/restaurant-guru-2026.png": 90,
+              "images/restaurant-guru-recommended-2026.jpg": 82,
               "images/opt/menu-p1-entradas.jpg": 82,
               "images/opt/menu-p2-sashimi.jpg": 82,
               "images/opt/menu-p3-hotrolls.jpg": 82,
@@ -45,8 +44,7 @@ jobs:
               before = os.path.getsize(path)
               webp = os.path.splitext(path)[0] + ".webp"
               with Image.open(path) as im:
-                  im = ImageOps.exif_transpose(im)
-                  im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+                  im = ImageOps.exif_transpose(im).convert("RGB")
                   size = im.size
                   im.save(webp, "WEBP", quality=quality, method=6)
               after = os.path.getsize(webp)
@@ -62,12 +60,16 @@ jobs:
                   os.remove(webp)
                   print(f"{path}: kept original ({before} bytes, WebP {after})")
           print(f"TOTAL page weight: {total_before} -> {total_after} bytes")
+          guru = converted.get("images/restaurant-guru-recommended-2026.jpg", "images/restaurant-guru-recommended-2026.jpg")
           for page in glob.glob("*.html"):
               text = open(page, encoding="utf-8").read()
               original = text
               for old, webp in converted.items():
                   text = text.replace(f'"{old}"', f'"{webp}"')
                   text = text.replace(f"'{old}'", f"'{webp}'")
+              # Fix pre-existing broken reference: this PNG does not exist;
+              # the real award file is restaurant-guru-recommended-2026.jpg
+              text = text.replace('"images/restaurant-guru-2026.png"', f'"{guru}"')
               if page == "index.html":
                   count = text.count('"logo.png"')
                   text = text.replace('"logo.png"', '"images/opt/logo-small.png"')
@@ -82,10 +84,8 @@ jobs:
                   ref = ref.split("?")[0].split("#")[0]
                   if not os.path.exists(ref):
                       missing.append(f"{page}: {ref}")
-          print("Pre-existing missing references:", missing)
-          new_missing = [m for m in missing if m.rsplit(".", 1)[-1] == "webp"]
-          assert not new_missing, new_missing
-          print("All new WebP references exist.")
+          print("Missing references after update:", missing)
+          assert not [m for m in missing if m.endswith(".webp")]
           PY
       - name: Commit compressed images
         run: |
@@ -95,6 +95,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing to commit."
           else
-            git commit -m "Compress large website images to WebP (same dimensions, quality 80-90) and use small logo on homepage"
+            git commit -m "Compress large website images to WebP (same dimensions, quality 80-82), fix broken award image reference, use small logo on homepage"
             git push
           fi
