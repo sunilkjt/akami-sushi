@@ -32,11 +32,11 @@ jobs:
               "images/restaurant-guru-2025.jpg": 80,
               "images/takeaway-bag.jpg": 80,
               "images/opt/interior-tall.jpg": 80,
-              "images/opt/menu-p1-EntradasSopas.jpg": 82,
-              "images/opt/menu-p2-SushiSashimi.jpg": 82,
-              "images/opt/menu-p3-Especialidades.jpg": 82,
-              "images/opt/menu-p4-PratosQuentes.jpg": 82,
-              "images/opt/menu-p5-Bebidas.jpg": 82,
+              "images/opt/menu-p1-entradas.jpg": 82,
+              "images/opt/menu-p2-sashimi.jpg": 82,
+              "images/opt/menu-p3-hotrolls.jpg": 82,
+              "images/opt/menu-p4-poke.jpg": 82,
+              "images/opt/menu-p5-quentes.jpg": 82,
           }
           for i in range(1, 7):
               targets[f"images/menu-{i}.jpg"] = 82
