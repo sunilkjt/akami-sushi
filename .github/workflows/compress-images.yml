@@ -1,0 +1,82 @@
+name: Compress large website images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+      - name: Compress referenced large JPEGs safely
+        run: |
+          python - <<'PY'
+          import os, re, glob
+          from PIL import Image, ImageOps
+          targets = {
+              "images/hero1.jpg": (82, 2),
+              "images/restaurant-guru-2025.jpg": (82, 2),
+              "images/takeaway-bag.jpg": (82, 2),
+              "images/opt/interior-tall.jpg": (82, 2),
+          }
+          for i in range(1, 7):
+              targets[f"images/menu-{i}.jpg"] = (85, 1)
+          for i in range(1, 6):
+              targets[f"images/opt/menu-p{i}.jpg"] = (85, 1)
+          total_before = total_after = 0
+          for path, (quality, subsampling) in sorted(targets.items()):
+              before = os.path.getsize(path)
+              with Image.open(path) as im:
+                  im = ImageOps.exif_transpose(im).convert("RGB")
+                  size = im.size
+                  tmp = path + ".tmp.jpg"
+                  im.save(tmp, "JPEG", quality=quality, optimize=True, progressive=True, subsampling=subsampling)
+              after = os.path.getsize(tmp)
+              with Image.open(tmp) as check:
+                  assert check.size == size, (path, check.size, size)
+                  check.verify()
+              if after < before * 0.92:
+                  os.replace(tmp, path)
+                  total_before += before
+                  total_after += after
+                  print(f"{path}: {before} -> {after} bytes ({100 - after * 100 // before}% smaller, {size[0]}x{size[1]})")
+              else:
+                  os.remove(tmp)
+                  print(f"{path}: kept ({before} bytes, re-encode {after})")
+          print(f"TOTAL replaced: {total_before} -> {total_after} bytes")
+          assert os.path.exists("images/opt/logo-small.png")
+          html = open("index.html", encoding="utf-8").read()
+          count = html.count('"logo.png"')
+          if count:
+              html = html.replace('"logo.png"', '"images/opt/logo-small.png"')
+              open("index.html", "w", encoding="utf-8").write(html)
+          print(f"index.html logo references updated: {count}")
+          missing = []
+          for page in glob.glob("*.html"):
+              text = open(page, encoding="utf-8", errors="ignore").read()
+              for ref in re.findall(r'(?:src|href)="(images/[^"]+)"', text):
+                  ref = ref.split("?")[0].split("#")[0]
+                  if not os.path.exists(ref):
+                      missing.append(f"{page}: {ref}")
+          assert not missing, missing
+          print("All referenced local images exist.")
+          PY
+      - name: Commit compressed images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Compress large website images (same dimensions, quality 82-85) and use small logo on homepage"
+            git push
+          fi
