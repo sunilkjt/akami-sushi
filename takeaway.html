@@ -6,7 +6,7 @@
 <title>Takeaway (TEST MODE ONLY) — Akami Sushi Telheiras</title>
 <meta name="description" content="Akami Sushi takeaway em Telheiras, Lisboa. TEST MODE ONLY: monte o pedido, veja o total e envie por WhatsApp para 920 309 613. Levantamento em Telheiras.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="assets/logo-mark.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,8 +60,8 @@ footer div{max-width:1120px;margin:auto;padding:2rem 1.25rem;display:flex;justif
 <body>
 <div class="test-banner">⚠ Modo de teste · Test mode only — encomendas ainda não são reais</div>
 <header><div class="nav">
-<a class="brand" href="index.html"><img src="assets/logo-mark.png" alt="Akami Sushi"> Akami Sushi</a>
-<nav aria-label="Principal"><a href="index.html">Início</a><a href="menu.html">Menu</a><a href="takeaway.html" aria-current="page">Takeaway</a><a href="contact.html">Contactos</a></nav>
+<a class="brand" href="index.html"><img src="logo.png" alt="Akami Sushi"> Akami Sushi</a>
+<nav aria-label="Principal"><a href="index.html">Início</a><a href="menu.html">Menu</a><a href="takeaway.html" aria-current="page">Takeaway</a><a href="https://wa.me/351920309613" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
 <section class="hero">
 <p class="eyebrow">Takeaway · Telheiras</p>
@@ -77,7 +77,7 @@ footer div{max-width:1120px;margin:auto;padding:2rem 1.25rem;display:flex;justif
 </section>
 <aside class="cart" aria-labelledby="cart-title">
 <h2 id="cart-title">O seu pedido</h2>
-<p class="pickup">📍 Levantamento (pickup): Akami Sushi, Telheiras<br>R. Conselheiro José Silvestre Ribeiro 8A, Lisboa</p>
+<p class="pickup">📍 Levantamento (pickup): Akami Sushi, Telheiras<br>R. Conselheiro José Silvestre Ribeiro 8A, 1600-431 Lisboa</p>
 <ul id="cart-items"></ul>
 <p class="empty" id="cart-empty">O carrinho está vazio. Adicione itens com o botão +.</p>
 <div class="total" aria-live="polite"><span>Total</span><span id="cart-total">€0.00</span></div>
@@ -93,7 +93,7 @@ footer div{max-width:1120px;margin:auto;padding:2rem 1.25rem;display:flex;justif
 </aside>
 </main>
 <footer><div>
-<span>Akami Sushi · R. Conselheiro José Silvestre Ribeiro 8A, Telheiras, Lisboa</span>
+<span>Akami Sushi · R. Conselheiro José Silvestre Ribeiro 8A, 1600-431 Telheiras, Lisboa</span>
 <span>Todos os dias 12:00–15:30 · 19:00–22:30 · WhatsApp 920 309 613</span>
 </div></footer>
 <script>
@@ -162,7 +162,7 @@ sendButton.addEventListener("click", () => {
     "[TEST MODE] Nova encomenda takeaway — Akami Sushi",
     ...lines.map(line => `${line.qty} × ${line.name} — ${money(line.lineTotal)}`),
     `Total: ${money(cartTotal())}`,
-    "Levantamento (pickup): Telheiras — R. Conselheiro José Silvestre Ribeiro 8A, Lisboa",
+    "Levantamento (pickup): Telheiras — R. Conselheiro José Silvestre Ribeiro 8A, 1600-431 Lisboa",
     name ? `Nome: ${name}` : "",
     pickupTime ? `Hora de levantamento: ${pickupTime}` : "",
     notes ? `Notas: ${notes}` : "",
