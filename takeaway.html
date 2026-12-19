@@ -102,8 +102,8 @@ const ITEMS = [
   { id: "miso-soup", name: "Miso Soup", description: "Sopa miso clássica, quente e reconfortante.", price: 3.50 },
   { id: "california-16", name: "California Roll (16 pcs)", description: "California roll, 16 peças.", price: 9.00 },
   { id: "salmon-poke", name: "Salmon Poke", description: "Salmão, manga, tomate cherry, edamame, pepino e wakame com molho poke.", price: 10.90 },
-  { id: "pork-gyoza", name: "Pork Gyoza (5 pcs)", description: "Gyozas de porco, 5 peças.", price: 5.50 },
-  { id: "mini-combo-38", name: "Mini Combo (38 pcs)", description: "Mini combo takeaway, 38 peças.", price: 17.90 }
+  { id: "pork-gyoza", name: "Pork Gyoza (6 pcs)", description: "Gyozas de porco na frigideira, 6 peças.", price: 5.50 },
+  { id: "mini-combo-38", name: "Akami Mini Combo (38 pcs)", description: "Mini combo takeaway, 38 peças.", price: 17.90 }
 ];
 const quantities = Object.fromEntries(ITEMS.map(item => [item.id, 0]));
 const money = value => "€" + value.toFixed(2);
@@ -160,15 +160,12 @@ sendButton.addEventListener("click", () => {
   const notes = document.getElementById("notes").value.trim();
   const message = [
     "[TEST MODE] Nova encomenda takeaway — Akami Sushi",
-    "",
     ...lines.map(line => `${line.qty} × ${line.name} — ${money(line.lineTotal)}`),
-    "",
     `Total: ${money(cartTotal())}`,
     "Levantamento (pickup): Telheiras — R. Conselheiro José Silvestre Ribeiro 8A, Lisboa",
     name ? `Nome: ${name}` : "",
     pickupTime ? `Hora de levantamento: ${pickupTime}` : "",
     notes ? `Notas: ${notes}` : "",
-    "",
     "⚠ MODO DE TESTE / TEST MODE ONLY — por favor confirmem disponibilidade e hora de levantamento."
   ].filter(Boolean).join("\n");
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
