@@ -12,12 +12,12 @@
 <meta property="og:description" content="Sushi fresco em Telheiras, com opções sem glúten preparadas com cuidado, pratos vegan e rodízio.">
 <meta property="og:url" content="https://akamisushi.pt/">
 <meta property="og:image" content="https://akamisushi.pt/images/hero1.jpg">
-<link rel="preload" as="image" href="images/hero1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero1-mobile.webp" media="(max-width:768px)" fetchpriority="high"><link rel="preload" as="image" href="images/hero1.webp" media="(min-width:769px)" fetchpriority="high">
 <link rel="icon" href="images/opt/logo-small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1009915336"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700;800&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-1009915336';document.head.appendChild(s);},1500);});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-1009915336');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Akami Sushi Lisboa","url":"https://akamisushi.pt/","telephone":"+351217160316","servesCuisine":["Japanese","Sushi"],"acceptsReservations":true,"address":{"@type":"PostalAddress","streetAddress":"Rua Conselheiro José Silvestre Ribeiro 8A","addressLocality":"Lisboa","postalCode":"1600-431","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"15:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"22:30"}],"sameAs":["https://www.instagram.com/akamisushilisboa","https://www.facebook.com/Akamisushipt"]}
@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .btn-small{padding:10px 18px}
 .hero{min-height:100svh;display:grid;align-items:center;color:#fff;position:relative;overflow:hidden;background:#171412}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,8,.82),rgba(12,9,8,.52) 52%,rgba(12,9,8,.18)),url('images/hero1.webp') center/cover}
-.hero-content{position:relative;padding:150px 0 90px;max-width:760px}
+@media(max-width:768px){.hero:before{background-image:linear-gradient(90deg,rgba(12,9,8,.82),rgba(12,9,8,.52) 52%,rgba(12,9,8,.18)),url('images/hero1-mobile.webp')}} .hero-content{position:relative;padding:150px 0 90px;max-width:760px}
 .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:800;color:#ffd9a8;margin:0 0 18px}
 h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.04;margin:0;font-weight:650}
 h1{font-size:clamp(3.4rem,9vw,7.2rem);letter-spacing:-.035em}
@@ -53,7 +53,7 @@ h2{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.025em}.section-head p{color
 .gluten h3{margin:0 0 8px;font-size:1.3rem}.gluten p{margin:0}
 .chef-photos{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.chef-photos .photo-card img{height:560px}.chef-photos .photo-card:nth-child(2) img{height:560px;object-position:center}.chef-photos .photo-card.team{grid-column:1/-1}.chef-photos .photo-card.team img{height:440px;object-position:center 32%}.chef-journey{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.chef-journey span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700;font-size:.92rem}
 .award{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center;max-width:920px;margin:56px auto 0;background:#fff;border:1px solid var(--line);border-radius:32px;padding:36px;box-shadow:0 22px 55px rgba(80,55,35,.10)}
-.award img{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 36px rgba(50,35,25,.16)}
+.award img{width:100%;height:auto;aspect-ratio:auto;border-radius:18px;box-shadow:0 14px 36px rgba(50,35,25,.16)}
 .award h3{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.08;margin:0 0 14px}
 .award p{color:var(--muted);font-size:1.08rem;margin:0}
 .award .award-badge{display:inline-block;background:#b42318;color:#fff;border-radius:999px;padding:7px 14px;font-weight:850;font-size:.9rem;margin-bottom:16px}
@@ -95,7 +95,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top"><img decoding="async" fetchpriority="high" src="images/opt/logo-small.png" alt="Akami Sushi logo"><span>Akami Sushi Lisboa</span></a>
+    <a class="brand" href="#top"><img decoding="async" fetchpriority="high" width="46" height="46" src="images/opt/logo-small.png" alt="Akami Sushi logo"><span>Akami Sushi Lisboa</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
       <a href="#chef" data-pt="Chef" data-en="Chef">Chef</a>
@@ -128,7 +128,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
         <span class="pill">217 160 316</span>
       </div>
         <figure class="welcome-reel" style="margin:28px auto 0;max-width:380px">
-          <video preload="none" src="akami-welcome-reel-music.mp4" poster="images/exterior-sign.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Akami Sushi welcome reel" style="width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)"></video>
+          <video preload="none" src="akami-welcome-reel-music.mp4" poster="images/exterior-sign.jpg" muted loop playsinline controls aria-label="Akami Sushi welcome reel" style="width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)"></video>
           <figcaption data-pt="🎬 Bem-vindo ao Akami — toque para ouvir a música" data-en="🎬 Welcome to Akami — tap to hear the music" style="margin-top:12px;text-align:center">🎬 Bem-vindo ao Akami — toque para ouvir a música</figcaption>
         </figure>
     </div>
@@ -136,7 +136,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
 
   <section id="sobre">
     <div class="wrap split">
-      <div class="photo-card"><img loading="lazy" decoding="async" src="images/sushi1.jpg" alt="Sushi fresco no Akami Sushi Lisboa"></div>
+      <div class="photo-card"><img loading="lazy" decoding="async" width="1200" height="900" src="images/sushi1.jpg" alt="Sushi fresco no Akami Sushi Lisboa"></div>
       <div class="copy">
         <p class="eyebrow" style="color:var(--red)" data-pt="Bem-vindo ao Akami" data-en="Welcome to Akami">Bem-vindo ao Akami</p>
         <h2 data-pt="Um restaurante japonês acolhedor em Telheiras." data-en="A welcoming Japanese restaurant in Telheiras.">Um restaurante japonês acolhedor em Telheiras.</h2>
@@ -161,9 +161,9 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
   <section id="chef" style="padding-top:20px">
     <div class="wrap split">
       <div class="chef-photos">
-        <div class="photo-card"><img loading="lazy" decoding="async" src="images/chef-pradip-magar-poke.jpg" alt="Chef Pradip Magar com poke bowls no Akami Sushi Lisboa"></div>
-        <div class="photo-card"><img loading="lazy" decoding="async" src="images/chef-pradip-magar-salmon.jpg" alt="Chef Pradip Magar com um salmão fresco"></div>
-        <div class="photo-card team"><img loading="lazy" decoding="async" src="images/chef-pradip-family-team.jpg" alt="Chef Pradip Magar e a família no Akami Sushi Lisboa"></div>
+        <div class="photo-card"><img loading="lazy" decoding="async" width="1200" height="900" src="images/chef-pradip-magar-poke.jpg" alt="Chef Pradip Magar com poke bowls no Akami Sushi Lisboa"></div>
+        <div class="photo-card"><img loading="lazy" decoding="async" width="1200" height="900" src="images/chef-pradip-magar-salmon.jpg" alt="Chef Pradip Magar com um salmão fresco"></div>
+        <div class="photo-card team"><img loading="lazy" decoding="async" width="1200" height="900" src="images/chef-pradip-family-team.jpg" alt="Chef Pradip Magar e a família no Akami Sushi Lisboa"></div>
       </div>
       <div class="copy">
         <p class="eyebrow" style="color:var(--red)" data-pt="Conheça a nossa família" data-en="Meet our family">Conheça a nossa família</p>
@@ -186,12 +186,12 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
         <p data-pt="Toque numa página do menu para ver maior. Para alergias ou pedidos sem glúten, fale connosco antes de pedir." data-en="Tap a menu page to view it larger. For allergies or gluten-free requests, please talk to us before ordering.">Toque numa página do menu para ver maior. Para alergias ou pedidos sem glúten, fale connosco antes de pedir.</p>
       </div>
       <div class="menu-grid">
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/menu-1.webp" alt="Página do menu Akami Sushi"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/menu-2.webp" alt="Página do menu Akami Sushi"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/menu-3.webp" alt="Página do menu Akami Sushi"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/menu-4.webp" alt="Página do menu Akami Sushi"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/menu-5.webp" alt="Página do menu Akami Sushi"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/menu-6.webp" alt="Página do menu Akami Sushi"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/menu-1.webp" alt="Página do menu Akami Sushi"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/menu-2.webp" alt="Página do menu Akami Sushi"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/menu-3.webp" alt="Página do menu Akami Sushi"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/menu-4.webp" alt="Página do menu Akami Sushi"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/menu-5.webp" alt="Página do menu Akami Sushi"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/menu-6.webp" alt="Página do menu Akami Sushi"></button>
       </div>
     </div>
   </section>
@@ -203,10 +203,10 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
         <h2 data-pt="Feito para partilhar." data-en="Made for sharing.">Feito para partilhar.</h2>
       </div>
       <div class="gallery">
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/hero2.jpg" alt="Prato de sushi Akami"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/sushi2.jpg" alt="Variedade de sushi Akami"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/hotdish1.jpg" alt="Prato quente Akami"></button>
-        <button type="button" data-lightbox><img loading="lazy" decoding="async" src="images/hero3.jpg" alt="Sushi Akami Sushi Lisboa"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/hero2.jpg" alt="Prato de sushi Akami"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/sushi2.jpg" alt="Variedade de sushi Akami"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/hotdish1.jpg" alt="Prato quente Akami"></button>
+        <button type="button" data-lightbox><img loading="lazy" decoding="async" width="1200" height="900" src="images/hero3.jpg" alt="Sushi Akami Sushi Lisboa"></button>
       </div>
     </div>
   </section>
@@ -232,7 +232,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
         </div>
         <div class="awards-grid">
           <article class="award" id="premio-restaurant-guru">
-            <a href="https://restaurantguru.com/Ss-Specialty-coffee-Lisbon-2" target="_blank" rel="noopener" aria-label="Akami Sushi no Restaurant Guru"><img loading="lazy" decoding="async" src="images/restaurant-guru-recommended-2026.webp" alt="Certificado Restaurant Guru: Akami Sushi Recomendado 2026"></a>
+            <a href="https://restaurantguru.com/Ss-Specialty-coffee-Lisbon-2" target="_blank" rel="noopener" aria-label="Akami Sushi no Restaurant Guru"><img loading="lazy" decoding="async" width="1200" height="900" src="images/restaurant-guru-recommended-2026.webp" alt="Certificado Restaurant Guru: Akami Sushi Recomendado 2026"></a>
             <div>
               <span class="award-badge" data-pt="★ Restaurant Guru 2026" data-en="★ Restaurant Guru 2026">★ Restaurant Guru 2026</span>
               <h3 data-pt="Quatro distinções no Restaurant Guru" data-en="Four Restaurant Guru distinctions">Quatro distinções no Restaurant Guru</h3>
@@ -246,7 +246,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
             </div>
           </article>
           <article class="award" id="premio-too-good-to-go">
-            <img loading="lazy" decoding="async" src="images/too-good-to-go-local-hero.jpg" alt="Too Good To Go Local Hero: Akami Sushi reconhecido por ajudar clientes a salvar comida com cada Surprise Bag">
+            <img loading="lazy" decoding="async" width="1200" height="900" src="images/too-good-to-go-local-hero.jpg" alt="Too Good To Go Local Hero: Akami Sushi reconhecido por ajudar clientes a salvar comida com cada Surprise Bag">
             <div>
               <span class="award-badge green" data-pt="💚 Too Good To Go" data-en="💚 Too Good To Go">💚 Too Good To Go</span>
               <h3 data-pt="Local Hero — Too Good To Go" data-en="Local Hero — Too Good To Go">Local Hero — Too Good To Go</h3>
@@ -257,7 +257,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
       </div>
     </div>
   </section>
-<section id="google-review-qr" style="padding:4.5rem 1.5rem;background:var(--paper);text-align:center"><div style="max-width:430px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 20px 50px rgba(23,23,23,.12);padding:2.2rem 1.6rem"><div style="font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.7rem" data-pt="Avaliações no Google" data-en="Google reviews">Avaliações no Google</div><h2 style="font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;margin:0 0 .5rem" data-pt="Leia o código QR" data-en="Read the QR code">Leia o código QR</h2><p style="color:var(--muted);margin:0" data-pt="Digitalize o código QR" data-en="Scan the QR code">Digitalize o código QR</p><a href="https://g.page/r/CVFf4fyNTdpbEBM/review" target="_blank" rel="noopener" aria-label="Avalie-nos no Google"><img loading="lazy" decoding="async" src="images/akami-google-review-qr.png" alt="Código QR para avaliar o Akami Sushi no Google" width="230" height="230" loading="lazy" style="display:block;width:min(230px,72vw);height:auto;margin:1.4rem auto"></a><div style="display:grid;gap:.8rem"><a class="btn btn-red" href="https://g.page/r/CVFf4fyNTdpbEBM/review" target="_blank" rel="noopener" data-pt="★ Avalie-nos no Google" data-en="★ Rate us on Google">★ Avalie-nos no Google</a><a class="btn" href="#reservas" style="background:#fff;color:var(--ink);border-color:var(--ink)" data-pt="Reservar mesa" data-en="Reserve a table">Reservar mesa</a></div></div></section>
+<section id="google-review-qr" style="padding:4.5rem 1.5rem;background:var(--paper);text-align:center"><div style="max-width:430px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 20px 50px rgba(23,23,23,.12);padding:2.2rem 1.6rem"><div style="font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:.7rem" data-pt="Avaliações no Google" data-en="Google reviews">Avaliações no Google</div><h2 style="font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;margin:0 0 .5rem" data-pt="Leia o código QR" data-en="Read the QR code">Leia o código QR</h2><p style="color:var(--muted);margin:0" data-pt="Digitalize o código QR" data-en="Scan the QR code">Digitalize o código QR</p><a href="https://g.page/r/CVFf4fyNTdpbEBM/review" target="_blank" rel="noopener" aria-label="Avalie-nos no Google"><img loading="lazy" decoding="async" width="1200" height="900" src="images/akami-google-review-qr.png" alt="Código QR para avaliar o Akami Sushi no Google" width="230" height="230" loading="lazy" style="display:block;width:min(230px,72vw);height:auto;margin:1.4rem auto"></a><div style="display:grid;gap:.8rem"><a class="btn btn-red" href="https://g.page/r/CVFf4fyNTdpbEBM/review" target="_blank" rel="noopener" data-pt="★ Avalie-nos no Google" data-en="★ Rate us on Google">★ Avalie-nos no Google</a><a class="btn" href="#reservas" style="background:#fff;color:var(--ink);border-color:var(--ink)" data-pt="Reservar mesa" data-en="Reserve a table">Reservar mesa</a></div></div></section>
 
   <section id="reservas" class="booking">
     <div class="wrap booking-grid">
@@ -428,5 +428,5 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
 })();
 </script>
 
-</body>
+<script>if(window.matchMedia('(min-width:769px)').matches){document.querySelectorAll('video[preload="none"]').forEach(function(v){v.autoplay=true;v.play().catch(function(){});});}</script></body>
 </html>
