@@ -1,0 +1,22 @@
+name: Mobile hero and photo rename
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate mobile hero and rename photo
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          convert images/hero1.webp -resize 800x -quality 78 images/hero1-mobile.webp
+          if [ -f "images/1A28C0B5-33B6-4B4D-896B-07533354B373-photo-2A5792EC-3691-488D-8C7B-F6B8E735B5A9.jpg" ]; then git mv "images/1A28C0B5-33B6-4B4D-896B-07533354B373-photo-2A5792EC-3691-488D-8C7B-F6B8E735B5A9.jpg" images/chef-pradip-family-team.jpg; fi
+          ls -lh images/hero1.webp images/hero1-mobile.webp images/chef-pradip-family-team.jpg
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A images
+          git commit -m "Add 800px mobile hero WebP and rename chef family photo" || echo "no changes"
+          git push
