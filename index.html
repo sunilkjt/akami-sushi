@@ -284,6 +284,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
         <div class="form-grid">
           <label><span data-pt="Nome" data-en="Name">Nome</span><input id="res-name" type="text" required autocomplete="name"></label>
           <label><span data-pt="Telemóvel / WhatsApp" data-en="Mobile / WhatsApp">Telemóvel / WhatsApp</span><input id="res-phone" type="tel" required autocomplete="tel" placeholder="+351 ..."></label>
+          <label><span data-pt="Email" data-en="Email">Email</span><input id="res-email" type="email" required autocomplete="email" placeholder="nome@email.com"></label>
           <label><span data-pt="Data" data-en="Date">Data</span><input id="res-date" type="date" required></label>
           <label><span data-pt="Hora" data-en="Time">Hora</span>
             <select id="res-time" required>
@@ -313,6 +314,7 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
             <textarea id="res-notes" rows="3" placeholder="Ex.: sem glúten, cadeira de bebé, mesa tranquila..."></textarea>
           </label>
         </div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:4px 0 16px"><input id="res-marketing" type="checkbox" style="width:auto;margin-top:4px"><span data-pt="Quero receber ofertas do Akami Sushi por email (opcional)" data-en="I want to receive Akami Sushi offers by email (optional)">Quero receber ofertas do Akami Sushi por email (opcional)</span></label>
         <button class="btn submit" type="submit"><span data-pt="Enviar reserva pelo WhatsApp" data-en="Send booking via WhatsApp">Enviar reserva pelo WhatsApp</span></button>
         <p class="fine" data-pt="O WhatsApp abre com a mensagem preenchida. Toque em enviar para recebermos o pedido." data-en="WhatsApp opens with the message filled in. Tap send so we receive your request.">O WhatsApp abre com a mensagem preenchida. Toque em enviar para recebermos o pedido.</p>
       </form>
@@ -412,12 +414,28 @@ footer{background:#120f0e;color:#d8cec4;padding:54px 0 96px}.footer-inner{displa
     var occasion=document.getElementById('res-occasion').value;
     var notes=document.getElementById('res-notes').value.trim();
     var code=document.getElementById('res-code').value.trim();
+    var email=document.getElementById('res-email').value.trim();
+    var marketing=document.getElementById('res-marketing').checked;
+    try{
+      var fd=new FormData();
+      fd.append('entry.821729857',name);
+      fd.append('entry.338173460',phone);
+      fd.append('entry.1773792705',email);
+      if(parts.length===3){fd.append('entry.326434980_year',parts[0]);fd.append('entry.326434980_month',String(parseInt(parts[1],10)));fd.append('entry.326434980_day',String(parseInt(parts[2],10)));}
+      var tp=time.split(':'); if(tp.length===2){fd.append('entry.1109449572_hour',String(parseInt(tp[0],10)));fd.append('entry.1109449572_minute',String(parseInt(tp[1],10)));}
+      fd.append('entry.1445018692',guests);
+      fd.append('entry.1482067724',occasion);
+      fd.append('entry.581585129',code||'AKAMIWEB30');
+      fd.append('entry.894952533',notes);
+      if(marketing)fd.append('entry.76458380','Quero receber ofertas do Akami Sushi por email');
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSeQcDzZOjb-z8wMiD7rsP66nGJGEG4c4ARIlnQkzHgf6Lp42Q/formResponse',{method:'POST',mode:'no-cors',body:fd,keepalive:true}).catch(function(){});
+    }catch(e){}
     var lines=lang==='en'?[
       'Hello Akami Sushi Lisboa! I would like to book a table.','',
-      'Name: '+name,'Mobile/WhatsApp: '+phone,'Date: '+displayDate,'Time: '+time,'Guests: '+guests
+      'Name: '+name,'Mobile/WhatsApp: '+phone,'Email: '+email,'Date: '+displayDate,'Time: '+time,'Guests: '+guests
     ]:[
       'Olá Akami Sushi Lisboa! Gostaria de reservar uma mesa.','',
-      'Nome: '+name,'Telemóvel/WhatsApp: '+phone,'Data: '+displayDate,'Hora: '+time,'Pessoas: '+guests
+      'Nome: '+name,'Telemóvel/WhatsApp: '+phone,'Email: '+email,'Data: '+displayDate,'Hora: '+time,'Pessoas: '+guests
     ];
     if(code){lines.push((lang==='en'?'Promotion code: ':'Código promocional: ')+code);}else{lines.push(lang==='en'?'Promotion: Website booking 30% off à la carte food (AKAMIWEB30)':'Promoção: Reserva pelo website com 30% de desconto na comida à la carte (AKAMIWEB30)');}
     if(occasion)lines.push((lang==='en'?'Occasion: ':'Ocasião: ')+occasion);
