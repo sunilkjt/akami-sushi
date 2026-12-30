@@ -234,3 +234,5 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
+/* Tourist footer badge: open profile directly on click */
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest('button[aria-label="Tourist"]'); if (b) { e.preventDefault(); window.location.href = "https://tourist.com/p/43781/akami_sushi"; } });
