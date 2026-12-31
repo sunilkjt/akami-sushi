@@ -90,7 +90,7 @@ function render(){let total=0,lines=[]; for(const id in cart){const it=ITEMS[id]
 document.getElementById('total').textContent=total.toFixed(2);
 document.getElementById('lines').innerHTML=lines.length?lines.join('<br>'):'Carrinho vazio / Cart empty';
 document.getElementById('send').disabled=!lines.length;}
-function sendWA(){let total=0,lines=['[TEST MODE] Encomenda takeaway Akami Sushi']; for(const id in cart){const it=ITEMS[id]; total+=it.price*cart[id]; lines.push(cart[id]+'× '+it.name+(it.pieces?' ('+it.pieces+' pcs)':'')+' — €'+(it.price*cart[id]).toFixed(2));}
+function sendWA(){let total=0,lines=['Encomenda takeaway Akami Sushi']; for(const id in cart){const it=ITEMS[id]; total+=it.price*cart[id]; lines.push(cart[id]+'× '+it.name+(it.pieces?' ('+it.pieces+' pcs)':'')+' — €'+(it.price*cart[id]).toFixed(2));}
 lines.push('Total: €'+total.toFixed(2),'Levantamento: Telheiras, R. Conselheiro José Silvestre Ribeiro 8A');
 const n=document.getElementById('name').value,t=document.getElementById('time').value,no=document.getElementById('notes').value,em=document.getElementById('email').value.trim(),of=document.getElementById('offers').checked?'Yes':'No';const fd=new FormData();fd.append('entry.1177230402',n);fd.append('entry.813661291',em);fd.append('entry.134838723',of);fd.append('entry.996127177',t);fd.append('entry.1495144497','€'+total.toFixed(2));fd.append('entry.1005006382',lines.slice(1,Object.keys(cart).length+1).join(String.fromCharCode(10)));fetch('https://docs.google.com/forms/d/e/1FAIpQLSeMx12doH-kM8Q9K0c-yNbFTue0LSVtCh0WLfnWdjlXMiiT1A/formResponse',{method:'POST',mode:'no-cors',body:fd}).catch(()=>{});
 if(n)lines.push('Nome: '+n); if(t)lines.push('Hora: '+t); if(no)lines.push('Notas: '+no);
